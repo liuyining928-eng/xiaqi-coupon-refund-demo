@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>积分兑换券退回积分</title>
+  <style>
+    :root{--yellow:#ffd82c;--ink:#171717;--muted:#999;--bg:#f6f6f6;--line:#eee;--orange:#f15a24;--green:#188657;--red:#ef3e3e}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#e9eaec;color:var(--ink)}button{font:inherit}
+    .app{width:min(100%,430px);height:100dvh;min-height:680px;margin:auto;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.12)}
+    .status{height:44px;padding:12px 22px 0;display:flex;justify-content:space-between;align-items:flex-start;background:#fff;font-weight:700;font-size:14px;position:relative;z-index:4}.brand{position:absolute;left:50%;transform:translateX(-50%);font-weight:800}.brand:before{content:"";display:inline-block;width:20px;height:20px;border-radius:6px;background:var(--yellow);vertical-align:-5px;margin-right:5px;box-shadow:inset 0 -6px 0 #222}
+    .page{position:absolute;inset:44px 0 0;background:var(--bg);display:none;flex-direction:column;animation:enter .22s ease}.page.active{display:flex}@keyframes enter{from{opacity:.4;transform:translateX(10px)}}
+    .nav{height:62px;flex:none;background:#fff;display:grid;grid-template-columns:54px 1fr 54px;align-items:center;padding:0 10px;border-bottom:1px solid #f3f3f3}.nav h1{font-size:21px;text-align:center;margin:0}.icon-btn{width:48px;height:48px;border:0;background:transparent;font-size:27px;cursor:pointer}.text-btn{border:0;background:transparent;font-size:14px;white-space:nowrap;cursor:pointer}.content{flex:1;overflow:auto;overscroll-behavior:contain}.content::-webkit-scrollbar{width:0}
+    .message-home{background:#fff}.message-head{height:78px;display:flex;justify-content:center;align-items:center;position:relative}.message-head h1{font-size:25px;margin:0}.settings{position:absolute;right:18px;top:17px;width:44px;height:44px;border:0;background:#fff;font-size:23px;cursor:pointer}.channel-wrap{padding:16px 20px 110px}.channel{width:100%;border:0;background:#fff;padding:14px 0;display:grid;grid-template-columns:58px 1fr auto;gap:13px;text-align:left;align-items:center;cursor:pointer}.bell{width:58px;height:58px;border-radius:22px;background:#def5ff;display:grid;place-items:center;position:relative}.bell:before{content:"";width:22px;height:24px;border-radius:13px 13px 7px 7px;background:#5c9cf4}.bell:after{content:"";position:absolute;width:8px;height:4px;border-radius:0 0 6px 6px;background:#5c9cf4;bottom:13px}.dot{position:absolute;width:10px;height:10px;background:var(--red);border:2px solid #fff;border-radius:50%;right:1px;top:1px}.channel h2{font-size:19px;margin:0 0 6px}.channel p{font-size:14px;color:#999;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:265px}.channel time{font-size:12px;color:#aaa;align-self:start;margin-top:8px}
+    .bottom-nav{height:78px;flex:none;background:rgba(255,255,255,.96);border-top:1px solid #eee;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px max(5px,env(safe-area-inset-bottom))}.tab{border:0;background:none;color:#aaa;font-size:11px;display:grid;place-items:center;gap:3px;cursor:pointer}.tab i{font-style:normal;font-size:22px;line-height:1}.tab.active{color:#111;font-weight:700}
+    .notice-list{padding:14px 16px 42px;background:var(--bg)}.date-label{text-align:center;color:#aaa;font-size:13px;padding:10px 0 13px}.notice{border:0;background:#fff;width:100%;padding:16px 15px;border-radius:15px;text-align:left;cursor:pointer;margin-bottom:14px;box-shadow:0 1px 1px rgba(0,0,0,.015)}.notice h3{font-size:16px;line-height:1.45;margin:0 0 7px;font-weight:650}.notice p{font-size:14px;line-height:1.65;color:#747474;margin:0}.unread-mark{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;margin-left:6px;vertical-align:2px}
+    .exchange-content{padding:14px 13px 45px}.reward-banner{border:0;width:100%;background:linear-gradient(90deg,#ffea74,#fff7c3);padding:14px;border-radius:13px;display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;cursor:pointer}.reward-banner b{font-size:14px}.reward-banner span{background:#111;color:#fff;border-radius:20px;padding:7px 12px;font-size:12px}
+    .record{background:#fff;border-radius:16px;padding:15px;margin-bottom:13px;position:relative;transition:.28s}.record.focus{box-shadow:0 0 0 4px var(--yellow);transform:translateY(-2px)}.record-main{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;min-height:100px}.item-img{width:92px;height:92px;border-radius:9px;background:#f1f1f1;display:grid;place-items:center;overflow:hidden}.coupon-img{background:linear-gradient(145deg,#ffe75f,#ffd326);position:relative;color:#171717}.coupon-img:before,.coupon-img:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;right:-6px}.coupon-img:before{top:17px}.coupon-img:after{bottom:17px}.coupon-img b{font-size:25px;line-height:1}.coupon-img small{font-size:10px;margin-top:7px}.product-img{color:#888;font-size:14px;font-weight:700}.item-info{min-width:0;display:flex;flex-direction:column}.title-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}.item-title{font-size:16px;line-height:1.35;font-weight:700;margin:1px 0 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}.item-source{font-size:13px;color:#aaa;margin:0}.item-bottom{margin-top:auto;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;font-size:12px;color:#aaa}.points{color:var(--orange);font-weight:700;white-space:nowrap}.points.returned{color:var(--green)}.status-label{font-size:12px;color:#888;white-space:nowrap;padding-top:3px}.status-label.pending{color:var(--green)}.refund-note{margin:12px 0 0;background:#f3f3f3;color:#555;padding:10px 11px;display:block;font-size:12px;line-height:1.55}.refund-action{text-align:right;margin-top:10px}.apply{width:auto;min-width:104px;height:36px;border:0;border-radius:4px;background:#151515;color:#fff;font-size:13px;font-weight:700;padding:0 16px;cursor:pointer}.logistics{margin-top:12px;background:#f6f6f6;padding:10px 12px;font-size:11px;display:flex;justify-content:space-between}.logistics button{border:0;background:none;color:#4f91ee;font-size:11px}
+    .sheet-layer{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:20;display:none;align-items:flex-end}.sheet-layer.show{display:flex}.sheet{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:24px 21px calc(25px + env(safe-area-inset-bottom));animation:up .22s ease}@keyframes up{from{transform:translateY(25px);opacity:.5}}.sheet h2{font-size:20px;margin:0 0 12px}.sheet p{font-size:14px;line-height:1.65;color:#666;margin:0 0 18px}.summary{background:#f6f6f6;margin:0 0 10px;padding:13px;display:flex;justify-content:space-between;font-size:13px}.actions{display:grid;gap:9px;margin-top:17px}.actions button{height:48px;border:0;font-weight:800;cursor:pointer}.primary{background:#111;color:#fff}.secondary{background:#eee;color:#222}.danger{color:#d43934}
+    .toast{position:absolute;bottom:105px;left:50%;transform:translate(-50%,12px);background:rgba(0,0,0,.86);color:#fff;padding:10px 14px;font-size:12px;white-space:nowrap;z-index:30;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .profile{padding:20px 16px}.profile-card{background:#fff;border-radius:18px;padding:20px;display:flex;align-items:center;gap:14px}.avatar{width:55px;height:55px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:23px;font-weight:900}.profile-card h2{font-size:18px;margin:0 0 4px}.profile-card p{font-size:12px;color:#999;margin:0}.menu{margin-top:15px;background:#fff;border-radius:16px;overflow:hidden}.menu button{width:100%;height:54px;border:0;border-bottom:1px solid #eee;background:#fff;text-align:left;padding:0 17px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.menu button:last-child{border-bottom:0}
+    .xiaqi-page{background:#fff}.xiaqi-hero{background:#343529;color:#fff;padding:0 18px 23px;flex:none}.xiaqi-hero .nav{background:transparent;color:#fff;border:0;padding:0}.xiaqi-hero .nav h1{font-size:22px}.xiaqi-help{border:0;background:rgba(0,0,0,.28);color:#fff;border-radius:18px;padding:7px 10px;font-size:12px}.balance{text-align:center;padding:18px 0 5px}.balance strong{display:block;color:#fff400;font-size:48px;line-height:1;font-weight:800}.balance span{display:block;font-size:14px;margin-top:12px}.expiry-row{display:flex;justify-content:flex-end;align-items:center;gap:9px;font-size:13px;margin-top:15px}.switch{width:43px;height:24px;border-radius:14px;background:#5dde4f;position:relative}.switch:after{content:"";position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;right:2px;top:2px}.xiaqi-notice{height:35px;display:flex;align-items:center;padding:0 17px;background:#fff1f4;color:#db3159;font-size:12px;flex:none}.xiaqi-tabs{height:58px;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #eee;flex:none}.xiaqi-tab{border:0;background:#fff;font-size:16px;position:relative;cursor:pointer}.xiaqi-tab.active{font-weight:800}.xiaqi-tab.active:after{content:"";position:absolute;left:31%;right:31%;bottom:0;height:5px;border-radius:4px;background:#ffed00}.ledger{background:#f6f6f6}.ledger-day{background:#fff;margin-bottom:9px}.day-head{height:48px;background:#f7f7f7;padding:0 18px;display:flex;align-items:center;justify-content:space-between}.day-head b{font-size:15px}.day-head span{font-size:12px;color:#999}.day-head em{color:#e66b18;font-style:normal}.ledger-item{min-height:88px;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f1f1}.ledger-item:last-child{border-bottom:0}.ledger-item h3{font-size:16px;font-weight:500;margin:0 0 9px}.ledger-item time{font-size:12px;color:#aaa}.ledger-value{font-size:24px;font-weight:750}.ledger-value.income{color:var(--green)}.ledger-empty{text-align:center;color:#aaa;padding:70px 20px;font-size:14px;background:#fff}
+    @media(max-width:430px){body{background:#fff}.app{width:100%;box-shadow:none}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="status"><span id="clock">09:41</span><span class="brand">游侠客</span><span>●● 5G&nbsp; 91</span></div>
+
+    <section class="page active message-home" id="page-messages">
+      <div class="message-head"><h1>消息</h1><button class="settings" onclick="openSheet('settings-sheet')" aria-label="设置">⚙</button></div>
+      <div class="content channel-wrap">
+        <button class="channel" onclick="openSystemNotices()"><span class="bell"><i class="dot" id="channel-dot"></i></span><span><h2>系统通知</h2><p id="channel-preview">侠气兑换券退回提醒</p></span><time>刚刚</time></button>
+      </div>
+      <nav class="bottom-nav"><button class="tab"><i>⌂</i>首页</button><button class="tab"><i>▣</i>装备</button><button class="tab"><i>◉</i>游侠圈</button><button class="tab active"><i>●</i>消息</button><button class="tab" onclick="navigate('profile')"><i>☺</i>我的</button></nav>
+    </section>
+
+    <section class="page" id="page-notices">
+      <header class="nav"><button class="icon-btn" aria-label="返回消息" onclick="navigate('messages')">‹</button><h1>系统通知</h1><span></span></header>
+      <div class="content notice-list">
+        <div class="date-label">今天 10:32</div>
+        <button class="notice" onclick="openTargetNotice()"><h3>侠气兑换券退回提醒<span class="unread-mark" id="notice-dot"></span></h3><p>亲爱的游侠，您的订单（YXK20260818001286）已取消。侠气兑换优惠券已退回至您的账户，可在（2026年09月11日）前自行申请退回侠气。若您希望继续使用此券，则无需任何操作。</p></button>
+        <div class="date-label">今天 10:26</div>
+        <button class="notice"><h3>退款已原路退回</h3><p>订单 YXK20260818001286 的退款已提交至原支付渠道，请留意到账通知。</p></button>
+        <div class="date-label">昨天</div>
+        <button class="notice"><h3>优惠券到账提醒</h3><p>您有一张50元线路优惠券已到账，可前往卡券中心查看。</p></button>
+        <div class="date-label">08-08</div>
+        <button class="notice"><h3>积分到账提醒</h3><p>完成行程评价获得200积分，已发放至您的账户。</p></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-exchange">
+      <header class="nav"><button class="icon-btn" aria-label="返回系统通知" onclick="navigate('notices')">‹</button><h1>侠气兑换明细</h1><span></span></header>
+      <div class="content exchange-content" id="exchange-scroll">
+        <button class="reward-banner"><b>活动中奖记录（实物奖品）</b><span>点这里</span></button>
+        <div id="records"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <header class="nav"><span></span><h1>我的</h1><span></span></header>
+      <div class="content profile"><div class="profile-card"><div class="avatar">游</div><div><h2>游小侠</h2><p>侠气余额：<span id="profile-balance">28,600</span></p></div></div><div class="menu"><button onclick="navigate('messages')"><span>消息中心</span><b>›</b></button><button onclick="navigate('xiaqi')"><span>侠气明细</span><b>›</b></button><button onclick="navigate('exchange')"><span>侠气兑换明细</span><b>›</b></button><button onclick="openSheet('settings-sheet')"><span>设置</span><b>›</b></button></div></div>
+      <nav class="bottom-nav"><button class="tab"><i>⌂</i>首页</button><button class="tab"><i>▣</i>装备</button><button class="tab"><i>◉</i>游侠圈</button><button class="tab" onclick="navigate('messages')"><i>●</i>消息</button><button class="tab active"><i>☺</i>我的</button></nav>
+    </section>
+
+    <section class="page xiaqi-page" id="page-xiaqi">
+      <div class="xiaqi-hero">
+        <header class="nav"><button class="icon-btn" aria-label="返回我的" onclick="navigate('profile')">‹</button><h1>我的侠气</h1><button class="xiaqi-help">侠气说明</button></header>
+        <div class="balance"><strong id="xiaqi-balance">28,600</strong><span>当前侠气</span></div>
+        <div class="expiry-row"><span>侠气过期提醒</span><i class="switch"></i></div>
+      </div>
+      <div class="xiaqi-notice">📣 关于「积分」更名为「侠气」的公告</div>
+      <div class="xiaqi-tabs"><button class="xiaqi-tab active" data-filter="all" onclick="setXiaqiFilter('all')">全部</button><button class="xiaqi-tab" data-filter="income" onclick="setXiaqiFilter('income')">收入</button><button class="xiaqi-tab" data-filter="expense" onclick="setXiaqiFilter('expense')">支出</button><button class="xiaqi-tab" data-filter="frozen" onclick="setXiaqiFilter('frozen')">冻结</button></div>
+      <div class="content ledger" id="xiaqi-ledger"></div>
+    </section>
+
+    <div class="sheet-layer" id="confirm-sheet" onclick="backdrop(event,'confirm-sheet')"><div class="sheet"><h2 id="confirm-title">确认退回侠气？</h2><p id="confirm-copy"></p><div class="summary"><span>作废优惠券</span><b id="confirm-coupon"></b></div><div class="summary"><span>退回侠气</span><b id="confirm-points"></b></div><div class="actions"><button class="primary" onclick="confirmRefund()">确认</button><button class="secondary" onclick="closeSheet('confirm-sheet')">再想想</button></div></div></div>
+    <div class="sheet-layer" id="settings-sheet" onclick="backdrop(event,'settings-sheet')"><div class="sheet"><h2>设置</h2><div class="actions"><button class="secondary" onclick="markAllRead()">全部标为已读</button><button class="secondary danger" onclick="resetDemo()">恢复演示数据</button><button class="primary" onclick="closeSheet('settings-sheet')">完成</button></div></div></div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    const KEY='yxk-points-refund-demo-v1';
+    const defaults={page:'messages',read:false,refundedCodes:[],refundTransactions:[],xiaqiFilter:'all'};
+    let state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+    if(!Array.isArray(state.refundedCodes))state.refundedCodes=[];
+    if(!Array.isArray(state.refundTransactions))state.refundTransactions=[];
+    let pendingCode=null;
+    const coupons=[
+      {code:'YXK-100-8A29',amount:100,points:10000,title:'游侠客超级会员专享旅游线路100元无门槛优惠券（全国线路通用）',status:'eligible',validityType:'afterClaim',validDays:30,cancelDate:'2026-08-12',reissued:true},
+      {code:'YXK-050-4C18',amount:50,points:5000,title:'游侠客50元线路优惠券',valid:'2026-09-20',status:'eligible',validityType:'fixed',reissued:false},
+      {code:'YXK-030-7A66',amount:30,points:3000,title:'游侠客30元无门槛券',valid:'2026-10-08',status:'eligible'},
+      {code:'YXK-120-3F86',amount:120,points:12000,title:'游侠客周边线路120元通用优惠券',valid:'2026-11-30',status:'normal'},
+      {code:'YXK-060-5E21',amount:60,points:6000,title:'游侠客60元线路优惠券',valid:'2026-09-25',status:'refunded'},
+      {code:'YXK-080-6D35',amount:80,points:8000,title:'游侠客80元线路优惠券',valid:'2026-10-15',status:'used'},
+      {code:'YXK-040-2F71',amount:40,points:4000,title:'游侠客40元无门槛券',valid:'2026-07-31',status:'expired'},
+      {code:'YXK-020-9B42',amount:20,points:null,title:'游侠客20元新人券',valid:'2026-09-10',status:'ordinary'}
+    ];
+    const goods=[{name:'游小侠趣味冰箱贴2枚',points:3500,time:'2025-12-22 10:03:31',carrier:'申通：772053517525572',img:'贴纸'},{name:'游侠客户外纯钛水杯',points:12900,time:'2025-12-22 10:00:02',carrier:'顺丰：SF3266814750025',img:'钛杯'}];
+    function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+    function navigate(page,opts={}){state.page=page;save();renderPages();if(page==='exchange')setTimeout(()=>{const sc=document.getElementById('exchange-scroll');sc.scrollTo({top:opts.focus?0:sc.scrollTop,behavior:'smooth'});if(opts.focus){const el=document.querySelector('[data-code="YXK-100-8A29"]');el?.classList.add('focus');setTimeout(()=>el?.classList.remove('focus'),1600)}},20)}
+    function renderPages(){document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));const page=document.getElementById('page-'+state.page);(page||document.getElementById('page-messages')).classList.add('active');document.getElementById('channel-dot').hidden=state.read;document.getElementById('notice-dot').hidden=state.read;renderRecords();renderXiaqi()}
+    function openSystemNotices(){state.read=true;save();navigate('notices')}
+    function openTargetNotice(){state.read=true;save();navigate('exchange',{focus:true})}
+    function couponCard(c){
+      let status=state.refundedCodes.includes(c.code)?'refunded':c.status;
+      const label=status==='eligible'?'<span class="status-label pending">待使用</span>':status==='used'?'<span class="status-label">已使用</span>':status==='expired'?'<span class="status-label">已过期</span>':status==='refunded'?'<span class="status-label">已作废</span>':'<span class="status-label pending">待使用</span>';
+      const effectiveValid=getEffectiveValid(c);const validZh=formatDate(effectiveValid);
+      const note=c.reissued?`由于您的订单因商家原因取消，该优惠券已重新补发。您可在新的有效期（${validZh}）前使用，或申请退还侠气。`:`由于您的订单因商家原因取消，您可在优惠券有效期（${validZh}）前申请退还侠气。`;
+      const actions=status==='eligible'?`<div class="refund-note">${note}</div><div class="refund-action"><button class="apply" onclick="requestRefund('${c.code}')">申请退侠气</button></div>`:'';
+      const type=c.amount===100||c.amount===30?'无门槛券':'线路优惠券';
+      const pointsText=status==='refunded'?`<span class="points returned">已退回${(c.points||0).toLocaleString()}侠气</span>`:`<span class="points">${c.points?'−'+c.points.toLocaleString()+'侠气':'平台发放'}</span>`;
+      return `<article class="record" data-code="${c.code}"><div class="record-main"><div class="item-img coupon-img"><b>¥${c.amount}</b><small>${type}</small></div><div class="item-info"><div class="title-row"><h3 class="item-title">${c.title}</h3>${label}</div><p class="item-source">侠气商城</p><div class="item-bottom"><span>2026-06-18 14:20:16</span>${pointsText}</div></div></div>${actions}</article>`
+    }
+    function goodsCard(g){return `<article class="record"><div class="record-main"><div class="item-img product-img">${g.img}</div><div class="item-info"><div class="title-row"><h3 class="item-title">${g.name}</h3></div><p class="item-source">侠气商城</p><div class="item-bottom"><span>${g.time}</span><span class="points">−${g.points.toLocaleString()}侠气</span></div></div></div><div class="logistics"><span>${g.carrier}</span><button onclick="copyCode('${g.carrier.split('：')[1]}')">复制</button></div></article>`}
+    function renderRecords(){document.getElementById('records').innerHTML=coupons.map(couponCard).join('')+goods.map(goodsCard).join('')}
+    function requestRefund(code){
+      const c=coupons.find(x=>x.code===code);
+      if(!c||c.status!=='eligible'||state.refundedCodes.includes(code)){showToast('该优惠券暂时无法申请退侠气');renderRecords();return}
+      pendingCode=code;
+      const points=c.points.toLocaleString();
+      document.getElementById('confirm-title').textContent=`确认退回${points}侠气？`;
+      document.getElementById('confirm-copy').textContent=`确认后，（${c.title}）将立即作废，${points}侠气将退回您的账户。该操作不可撤销。`;
+      document.getElementById('confirm-coupon').textContent=`¥${c.amount}${c.amount===100||c.amount===30?'无门槛券':'线路优惠券'}`;
+      document.getElementById('confirm-points').textContent=`${points}侠气`;
+      openSheet('confirm-sheet');
+    }
+    function formatDate(date){return date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,m,d)=>`${y}年${Number(m)}月${Number(d)}日`)}
+    function getEffectiveValid(c){
+      if(!c.reissued)return c.valid;
+      const date=new Date(`${c.cancelDate}T00:00:00`);date.setDate(date.getDate()+c.validDays);
+      return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+    }
+    function confirmRefund(){
+      const c=coupons.find(x=>x.code===pendingCode);
+      if(!c||state.refundedCodes.includes(c.code)){closeSheet('confirm-sheet');showToast('该优惠券暂时无法申请退侠气');return}
+      state.refundedCodes.push(c.code);
+      state.refundTransactions.unshift({code:c.code,points:c.points,time:new Date().toISOString()});
+      save();closeSheet('confirm-sheet');renderRecords();renderXiaqi();showToast(`${c.points.toLocaleString()}侠气已退回账户`);pendingCode=null;
+    }
+    const baseXiaqiRecords=[
+      {title:'优惠券退回侠气',points:10000,time:'2026-08-18T10:32:00',type:'income'},
+      {title:'连续1天签到',points:10,time:'2026-08-18T11:43:00',type:'income'},
+      {title:'连续5天签到',points:20,time:'2026-08-14T16:35:00',type:'income'},
+      {title:'平台抽奖增加侠气',points:38,time:'2026-08-13T14:08:00',type:'income'},
+      {title:'平台抽奖扣除侠气',points:-50,time:'2026-08-13T14:08:00',type:'expense'},
+      {title:'连续4天签到',points:20,time:'2026-08-13T13:46:00',type:'income'}
+    ];
+    function xiaqiRecords(){return state.refundTransactions.map(x=>({title:'优惠券退回侠气',points:x.points,time:x.time,type:'income'})).concat(baseXiaqiRecords)}
+    function xiaqiBalance(){return 28600+state.refundTransactions.reduce((sum,x)=>sum+Number(x.points||0),0)}
+    function setXiaqiFilter(filter){state.xiaqiFilter=filter;save();renderXiaqi()}
+    function renderXiaqi(){
+      const balance=xiaqiBalance().toLocaleString();
+      document.getElementById('profile-balance').textContent=balance;
+      document.getElementById('xiaqi-balance').textContent=balance;
+      document.querySelectorAll('.xiaqi-tab').forEach(el=>el.classList.toggle('active',el.dataset.filter===state.xiaqiFilter));
+      const records=xiaqiRecords().filter(x=>state.xiaqiFilter==='all'||x.type===state.xiaqiFilter);
+      const ledger=document.getElementById('xiaqi-ledger');
+      if(!records.length){ledger.innerHTML='<div class="ledger-empty">暂无侠气明细</div>';return}
+      const groups={};records.forEach(x=>{const key=x.time.slice(0,10);(groups[key]||(groups[key]=[])).push(x)});
+      ledger.innerHTML=Object.entries(groups).map(([date,items])=>{
+        const income=items.filter(x=>x.points>0).reduce((s,x)=>s+x.points,0);const expense=Math.abs(items.filter(x=>x.points<0).reduce((s,x)=>s+x.points,0));
+        const d=new Date(`${date}T00:00:00`);const today=new Date();const isToday=d.toDateString()===today.toDateString();
+        const label=isToday?'今天':`${d.getDate()}日`;
+        const meta=`${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()} 周${'日一二三四五六'[d.getDay()]}`;
+        return `<section class="ledger-day"><div class="day-head"><b>${label}　<span>${meta}</span></b><span>收${income}　支${expense}　<em>余${income-expense>=0?'+':''}${income-expense}</em></span></div>${items.map(x=>`<div class="ledger-item"><div><h3>${x.title}</h3><time>${new Date(x.time).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})}</time></div><strong class="ledger-value ${x.points>0?'income':''}">${x.points>0?'+':''}${x.points.toLocaleString()}</strong></div>`).join('')}</section>`
+      }).join('');
+    }
+    function openSheet(id){document.getElementById(id).classList.add('show')}
+    function closeSheet(id){document.getElementById(id).classList.remove('show')}
+    function backdrop(e,id){if(e.target.id===id)closeSheet(id)}
+    function markAllRead(){state.read=true;save();closeSheet('settings-sheet');renderPages();showToast('已全部标为已读')}
+    function resetDemo(){state={...defaults,refundedCodes:[],refundTransactions:[]};pendingCode=null;localStorage.removeItem(KEY);closeSheet('settings-sheet');renderPages();showToast('演示数据已恢复')}
+    function copyCode(text){navigator.clipboard?.writeText(text).catch(()=>{});showToast('已复制')}
+    function showToast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2000)}
+    document.getElementById('clock').textContent=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});renderPages();
+  </script>
+</body>
+</html>
